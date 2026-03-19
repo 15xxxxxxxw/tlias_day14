@@ -19,3 +19,40 @@ Controller 接口:控制层，是用户界面接口。      接受请求，调�
                         deptMapper.addDept(dept);
                     }
           同样的，getInfo接口中 @PathVariable获取路径参数。
+
+前端接受参数的三个注解
+    EmpMapper：
+        @PathVariable从URL路径中获取参数：GET/emp/10
+            @GetMapping("/{id}")
+            public Result getById(@PathVariable Integer id){
+                log.info("显示员工{}的信息",id);
+                Emp emp = empService.getById(id);
+                return Result.success(emp);
+            }
+
+
+        @RequestBody从请求体中获取路径PUT/emp
+                             {
+                               "id": 10,
+                               "name": "Tom",
+                               "age": 25,
+                               "gender": 1
+                             }
+
+            @LogOperation
+            @PutMapping
+            public Result updateInfo(@RequestBody Emp emp){
+                log.info("修改员工信息,{}",emp);
+                empService.updateInfo(emp);
+                return Result.success();
+            }
+
+
+        @RequestBody从URL参数中获取数据：DELETE/emp?ids=1,2,3
+            @LogOperation
+            @DeleteMapping
+            public Result delete(@RequestParam List<Integer> ids){
+                log.info("删除员工：ids={}",ids);
+                empService.deleteByIds(ids);
+                return Result.success();
+            }
